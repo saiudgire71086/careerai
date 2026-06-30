@@ -1,0 +1,54 @@
+<h2>Welcome</h2>
+<div class="card">
+    <h3>Resume Analyser</h3>
+    <form (submit)="onSubmit($event)">
+        <div class="mb-3">
+            <label for="resume" class="form-label">Upload Resume (PDF or Docx)</label>
+            <textarea name="resume_text" cols="30" rows="10" placeholder="Paste your resume (optional)" class="form-control" [ngModel]="resumeText()" (ngModelChange)="resumeText.set($event)"></textarea>
+            <p class="mt-2 mb-2">OR upload file</p>
+            <input type="file" class="form-control" id="resume" name="resume" accept=".pdf,.docx" (change)="onFileSelected($event)">
+            <input class="form-control mt-3" name="role" placeholder="what do you want to become? (e.g Backend developer, Data Analyst, etc)" required [ngModel]="role()" (ngModelChange)="role.set($event)">
+        </div>
+        <button type="submit" class="btn btn-primary w-100" [disabled]="isAnalyzing()">
+            {{ isAnalyzing() ? 'Analyzing... Please wait' : 'Analyze Resume' }}
+        </button>
+    </form>
+</div>
+
+@if (errorMessage()) {
+    <div class="alert alert-danger" role="alert">
+        {{ errorMessage() }}
+    </div>
+}
+
+@if (result()) {
+    <div class="card">
+        <h3>Skills</h3>
+        <ul>
+            @for (s of result()?.skills; track s) {
+                <li>{{ s }}</li>
+            }
+        </ul>
+
+        <h3>Missing Skills</h3>
+        <ul>
+            @for (s of result()?.missing_skills; track s) {
+                <li>{{ s }}</li>
+            }
+        </ul>
+
+        <h3>Roadmap</h3>
+        <ul>
+            @for (s of result()?.roadmap; track s) {
+                <li>{{ s }}</li>
+            }
+        </ul>
+
+        <h3>Interview Questions Lists</h3>
+        <ul>
+            @for (s of result()?.interview_questions; track s) {
+                <li>{{ s }}</li>
+            }
+        </ul>
+    </div>
+}

@@ -1,0 +1,31 @@
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p class="sub-text">Sign in to your account</p>
+        @if (errorMessage()) {
+            <div class="alert alert-danger" role="alert">
+                {{ errorMessage() }}
+            </div>
+        }
+
+        <form (submit)="onSubmit($event)">
+            <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                <input type="email" class="form-control" name="email" [ngModel]="email()" (ngModelChange)="email.set($event)" placeholder="Enter your email" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <div class="position-relative">
+                    <input [type]="showPassword() ? 'text' : 'password'" class="form-control pe-5" name="password" [ngModel]="password()" (ngModelChange)="password.set($event)" placeholder="Enter your password" required>
+                    <i [class]="showPassword() ? 'bi bi-eye-slash fs-5 password-toggle-icon' : 'bi bi-eye fs-5 password-toggle-icon'" (click)="showPassword.set(!showPassword())" title="Toggle Password Visibility"></i>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100" [disabled]="isLoading()">
+                {{ isLoading() ? 'Logging in...' : 'Login' }}
+            </button>
+            <p class="text-center mt-3 auth-link">
+                Don't have an account? <a routerLink="/signup">Create Account</a>
+            </p>
+        </form>
+    </div>
+</div>

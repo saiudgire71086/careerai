@@ -1,0 +1,52 @@
+<h2>Your History</h2>
+
+@if (historyResource.isLoading()) {
+    <p>Loading history...</p>
+} @else if (historyResource.error()) {
+    <div class="alert alert-danger" role="alert">
+        Failed to load history: {{ historyResource.error() | json }}
+    </div>
+} @else {
+    @let reports = historyResource.value();
+    
+    @if (reports?.length > 0) {
+        @for (r of reports; track r.id) {
+            <div class="card">
+                <h3><strong>Resume Preview: </strong></h3>
+                <p>{{ r.resume | slice:0:150 }}...</p>
+            
+                <hr>
+            
+                <h3>Skills</h3>
+                <ul>
+                    @for (s of r.result?.skills; track s) {
+                        <li>{{ s }}</li>
+                    }
+                </ul>
+            
+                <h3>Missing Skills</h3>
+                <ul>
+                    @for (s of r.result?.missing_skills; track s) {
+                        <li>{{ s }}</li>
+                    }
+                </ul>
+            
+                <h3>Roadmap</h3>
+                <ul>
+                    @for (s of r.result?.roadmap; track s) {
+                        <li>{{ s }}</li>
+                    }
+                </ul>
+            
+                <h3>Interview Questions Lists</h3>
+                <ul>
+                    @for (s of r.result?.interview_questions; track s) {
+                        <li>{{ s }}</li>
+                    }
+                </ul>
+            </div>
+        }
+    } @else {
+        <p>No history found</p>
+    }
+}

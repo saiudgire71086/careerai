@@ -1,0 +1,26 @@
+<header>
+    <div class="container">
+        <nav class="d-flex justify-content-between align-items-center py-3">
+            <div class="logo">
+                <a routerLink="/">
+                    AI Career Copilot
+                </a>
+            </div>
+            @if (isLoggedIn()) {
+            <div class="nav-links">
+                <a routerLink="/history" class="btn btn-outline-primary me-2">History</a>
+                <a routerLink="/dashboard" class="btn btn-primary me-2">Dashboard</a>
+                <a (click)="logout()" class="btn btn-outline-primary" style="cursor: pointer;">Logout</a>
+            </div>
+            }
+        </nav>
+    </div>
+</header>
+<main class="container">
+    <router-outlet></router-outlet>
+</main>
+<footer>
+    <div class="container text-center py-4">
+        <p class="text-muted">© 2026 AI Career Copilot. All rights reserved.</p>
+    </div>
+</footer>
