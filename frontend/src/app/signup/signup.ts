@@ -3,6 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
+import { environment } from '../../environments/environment';
+
 @Component({
   selector: 'app-signup',
   imports: [FormsModule, RouterLink],
@@ -24,7 +26,7 @@ export class Signup {
     this.isLoading.set(true);
     this.errorMessage.set('');
 
-    this.http.post('/api/signup', {
+    this.http.post(`${environment.apiUrl}/api/signup`, {
       email: this.email(),
       password: this.password()
     }, { withCredentials: true }).subscribe({

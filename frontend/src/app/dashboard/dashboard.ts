@@ -10,6 +10,8 @@ interface AnalysisResult {
   error?: string;
 }
 
+import { environment } from '../../environments/environment';
+
 @Component({
   selector: 'app-dashboard',
   imports: [FormsModule],
@@ -49,7 +51,7 @@ export class Dashboard {
       formData.append('resume', this.selectedFile() as File);
     }
 
-    this.http.post<AnalysisResult>('/api/analyze', formData, { withCredentials: true })
+    this.http.post<AnalysisResult>(`${environment.apiUrl}/api/analyze`, formData, { withCredentials: true })
       .subscribe({
         next: (res) => {
           this.isAnalyzing.set(false);

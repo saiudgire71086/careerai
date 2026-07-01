@@ -17,6 +17,8 @@ interface Report {
   result: AnalysisResult;
 }
 
+import { environment } from '../../environments/environment';
+
 @Component({
   selector: 'app-history',
   imports: [SlicePipe, JsonPipe],
@@ -28,7 +30,7 @@ export class History {
 
   // Using the brand new Angular v19 rxResource API!
   historyResource = rxResource({
-    stream: () => this.http.get<{history: Report[]}>('/api/history', { withCredentials: true }).pipe(map(res => res.history)),
+    stream: () => this.http.get<{history: Report[]}>(`${environment.apiUrl}/api/history`, { withCredentials: true }).pipe(map(res => res.history)),
     defaultValue: [] as Report[]
   });
 }

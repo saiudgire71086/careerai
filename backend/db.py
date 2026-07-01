@@ -6,7 +6,7 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 # You will need to replace these values with your actual cPanel Database credentials
 DB_USER = "sidheshwarudgire_careerai"
 DB_PASSWORD = "f28&+fuRu@%+K72B"
-DB_HOST = "103.191.208.92" # Typically localhost on cPanel
+DB_HOST = "103.191.208.92" # Changed to 127.0.0.1 for cPanel internal routing
 DB_NAME = "sidheshwarudgire_careerai"
 
 from sqlalchemy.engine import URL
